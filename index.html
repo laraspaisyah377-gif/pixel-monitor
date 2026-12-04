@@ -1,0 +1,775 @@
+
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel Desktop</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: monospace;
+  background: #24233b;
+  overflow: hidden;
+  image-rendering: pixelated;
+}
+
+.desktop {
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  background:
+    linear-gradient(#0002, #0002),
+    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1600")
+    center/cover;
+  padding: 20px;
+}
+
+.desktop::after {
+  content: "PIXEL WORLD";
+  position: absolute;
+  bottom: 48px;
+  right: 25px;
+  color: white;
+  font-size: 12px;
+  letter-spacing: 3px;
+  opacity: .8;
+  pointer-events: none;
+}
+
+.icons {
+  display: grid;
+  grid-template-columns: 85px 85px;
+  gap: 18px;
+  width: 190px;
+  position: relative;
+  z-index: 2;
+}
+
+.app-icon {
+  border: 0;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  text-align: center;
+  font-family: monospace;
+  font-size: 12px;
+  text-shadow: 1px 2px 3px #222;
+}
+
+.app-icon:hover {
+  background: #ffffff30;
+}
+
+.emoji {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 7px;
+}
+
+.taskbar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 42px;
+  background: #f4dce8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  color: #50364d;
+  border-top: 3px solid white;
+  z-index: 100;
+}
+
+.start {
+  background: #c88cae;
+  border: 2px solid white;
+  padding: 6px 12px;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+}
+
+.window {
+  position: absolute;
+  top: 13%;
+  left: 24%;
+  width: min(480px, 88vw);
+  max-height: 75vh;
+  background: #fff3f8;
+  border: 4px solid #b77e9f;
+  box-shadow: 6px 6px #382b43;
+  display: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.window-header {
+  background: #dba7c4;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  color: #493044;
+  font-weight: bold;
+  cursor: move;
+}
+
+.close {
+  background: #a94f72;
+  color: white;
+  border: 0;
+  cursor: pointer;
+  padding: 3px 9px;
+}
+
+.content {
+  padding: 16px;
+  overflow-y: auto;
+  max-height: 60vh;
+  color: #50364d;
+}
+
+textarea {
+  width: 100%;
+  height: 220px;
+  border: 2px solid #dba7c4;
+  background: #fffafd;
+  padding: 12px;
+  font-family: monospace;
+  resize: vertical;
+}
+
+button {
+  font-family: monospace;
+}
+
+.action {
+  background: #dba7c4;
+  border: 2px solid white;
+  padding: 9px 13px;
+  color: #50364d;
+  cursor: pointer;
+  margin: 4px;
+}
+
+.action:hover {
+  background: #f1c4da;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border: 3px solid #dba7c4;
+}
+
+.game-box {
+  text-align: center;
+  padding: 15px;
+  background: #f8dfed;
+  border: 2px dashed #c88cae;
+}
+
+.pixel-heart {
+  font-size: 45px;
+  cursor: pointer;
+}
+
+input {
+  padding: 9px;
+  border: 2px solid #dba7c4;
+  font-family: monospace;
+  max-width: 100%;
+}
+
+select {
+  padding: 7px;
+  background: white;
+  border: 2px solid #dba7c4;
+}
+
+@media(max-width: 600px) {
+  .icons {
+    grid-template-columns: repeat(3, 75px);
+    gap: 13px;
+  }
+
+  .window {
+    left: 5%;
+    top: 12%;
+    width: 90%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="desktop" id="desktop">
+
+  <div class="icons">
+
+    <button class="app-icon" onclick="openApp('notes')">
+      <span class="emoji">📒</span>Notes
+    </button>
+
+    <button class="app-icon" onclick="openApp('pictures')">
+      <span class="emoji">🖼️</span>Pictures
+    </button>
+
+    <button class="app-icon" onclick="openApp('games')">
+      <span class="emoji">🎮</span>Games
+    </button>
+
+    <button class="app-icon" onclick="openApp('calculator')">
+      <span class="emoji">🧮</span>Calculator
+    </button>
+
+    <button class="app-icon" onclick="openApp('music')">
+      <span class="emoji">🎵</span>Music
+    </button>
+
+    <button class="app-icon" onclick="openApp('calendar')">
+      <span class="emoji">📅</span>Calendar
+    </button>
+
+    <button class="app-icon" onclick="openApp('settings')">
+      <span class="emoji">⚙️</span>Settings
+    </button>
+
+    <button class="app-icon" onclick="openApp('about')">
+      <span class="emoji">💻</span>About
+    </button>
+
+  </div>
+
+  <!-- NOTES -->
+  <div class="window" id="notes">
+    <div class="window-header">
+      📒 MY NOTES
+      <button class="close" onclick="closeApp('notes')">X</button>
+    </div>
+    <div class="content">
+      <h3>Dear Diary ♡</h3>
+      <p>Write your thoughts here...</p>
+      <textarea id="noteText" placeholder="Dear diary..."></textarea>
+      <button class="action" onclick="saveNote()">SAVE NOTE</button>
+      <span id="saved"></span>
+    </div>
+  </div>
+
+  <!-- PICTURES -->
+  <div class="window" id="pictures">
+    <div class="window-header">
+      🖼️ MY GALLERY
+      <button class="close" onclick="closeApp('pictures')">X</button>
+    </div>
+    <div class="content">
+      <h3>My Little Gallery ♡</h3>
+      <div class="gallery" id="gallery">
+        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=300" alt="Flowers">
+        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=300" alt="Sunrise">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=300" alt="Nature">
+        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=300" alt="Ocean">
+      </div>
+      <p>Add your own picture:</p>
+      <input type="file" accept="image/*" onchange="addPicture(event)">
+    </div>
+  </div>
+
+  <!-- GAMES -->
+  <div class="window" id="games">
+    <div class="window-header">
+      🎮 MINI GAMES
+      <button class="close" onclick="closeApp('games')">X</button>
+    </div>
+    <div class="content">
+      <h3>Choose Your Game!</h3>
+
+      <div class="game-box">
+        <h3>♡ HEART CLICKER ♡</h3>
+        <div class="pixel-heart" onclick="clickHeart()">💗</div>
+        <p>Score: <span id="score">0</span></p>
+        <button class="action" onclick="resetGame()">RESET</button>
+      </div>
+
+      <br>
+
+      <div class="game-box">
+        <h3>GUESS THE NUMBER</h3>
+        <p>Guess a number from 1-10!</p>
+        <input type="number" id="guess" min="1" max="10">
+        <button class="action" onclick="guessNumber()">GUESS</button>
+        <p id="result"></p>
+      </div>
+
+      <br>
+
+      <div class="game-box">
+        <h3>MEMORY GAME</h3>
+        <p>Find two matching symbols!</p>
+        <div id="memoryBoard" class="gallery"></div>
+        <p id="memoryResult"></p>
+        <button class="action" onclick="startMemory()">NEW GAME</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div class="window" id="calculator">
+    <div class="window-header">
+      🧮 CALCULATOR
+      <button class="close" onclick="closeApp('calculator')">X</button>
+    </div>
+    <div class="content">
+      <input id="calcDisplay" placeholder="0" style="width:100%">
+      <div>
+        <button class="action" onclick="calc('7')">7</button>
+        <button class="action" onclick="calc('8')">8</button>
+        <button class="action" onclick="calc('9')">9</button>
+        <button class="action" onclick="calc('/')">÷</button>
+      </div>
+      <div>
+        <button class="action" onclick="calc('4')">4</button>
+        <button class="action" onclick="calc('5')">5</button>
+        <button class="action" onclick="calc('6')">6</button>
+        <button class="action" onclick="calc('*')">×</button>
+      </div>
+      <div>
+        <button class="action" onclick="calc('1')">1</button>
+        <button class="action" onclick="calc('2')">2</button>
+        <button class="action" onclick="calc('3')">3</button>
+        <button class="action" onclick="calc('-')">-</button>
+      </div>
+      <div>
+        <button class="action" onclick="calc('0')">0</button>
+        <button class="action" onclick="calc('.')">.</button>
+        <button class="action" onclick="calculate()">=</button>
+        <button class="action" onclick="calc('+')">+</button>
+      </div>
+      <button class="action" onclick="clearCalc()">CLEAR</button>
+    </div>
+  </div>
+
+  <!-- MUSIC -->
+  <div class="window" id="music">
+    <div class="window-header">
+      🎵 MUSIC PLAYER
+      <button class="close" onclick="closeApp('music')">X</button>
+    </div>
+    <div class="content" style="text-align:center">
+      <div style="font-size:65px">🎧</div>
+      <h3>MY MUSIC CORNER</h3>
+      <p>Select your own audio file:</p>
+      <input type="file" accept="audio/*" onchange="playMusic(event)">
+      <audio id="audioPlayer" controls style="width:100%;margin-top:15px"></audio>
+    </div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="window" id="calendar">
+    <div class="window-header">
+      📅 CALENDAR
+      <button class="close" onclick="closeApp('calendar')">X</button>
+    </div>
+    <div class="content" style="text-align:center">
+      <h2 id="calendarDate"></h2>
+      <p id="calendarTime"></p>
+      <p>Make today a lovely day! ♡</p>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="window" id="settings">
+    <div class="window-header">
+      ⚙️ SETTINGS
+      <button class="close" onclick="closeApp('settings')">X</button>
+    </div>
+    <div class="content">
+      <h3>Customize Desktop</h3>
+      <p>Choose your theme:</p>
+      <select onchange="changeTheme(this.value)">
+        <option value="#fff3f8">Pink Dream</option>
+        <option value="#e4f3ec">Sage Green</option>
+        <option value="#e8e9ff">Lavender</option>
+        <option value="#fff0ce">Butter Cream</option>
+      </select>
+
+      <p>Desktop wallpaper:</p>
+      <input type="file" accept="image/*" onchange="changeWallpaper(event)">
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="window" id="about">
+    <div class="window-header">
+      💻 ABOUT ME
+      <button class="close" onclick="closeApp('about')">X</button>
+    </div>
+    <div class="content" style="text-align:center">
+      <div style="font-size:65px">🧸</div>
+      <h2>WELCOME TO MY WORLD!</h2>
+      <p>A little pixel world made with love.</p>
+      <p>Explore, create, play and enjoy!</p>
+      <p>♡ PIXEL DESKTOP 2026 ♡</p>
+    </div>
+  </div>
+
+  <div class="taskbar">
+    <button class="start" onclick="openApp('about')">⊞ START</button>
+    <span>♡ PIXEL DESKTOP</span>
+    <span id="clock">00:00</span>
+  </div>
+
+</div>
+
+<script>
+function openApp(id) {
+  document.getElementById(id).style.display = "block";
+  document.getElementById(id).style.zIndex = 20;
+}
+
+function closeApp(id) {
+  document.getElementById(id).style.display = "none";
+}
+
+function saveNote() {
+  localStorage.setItem(
+    "pixelNote",
+    document.getElementById("noteText").value
+  );
+  document.getElementById("saved").textContent = " ♡ Saved!";
+}
+
+document.getElementById("noteText").value =
+  localStorage.getItem("pixelNote") || "";
+
+let score = 0;
+
+function clickHeart() {
+  score++;
+  document.getElementById("score").textContent = score;
+}
+
+function resetGame() {
+  score = 0;
+  document.getElementById("score").textContent = 0;
+}
+
+let secret = Math.floor(Math.random()*10)+1;
+
+function guessNumber() {
+  let n = Number(document.getElementById("guess").value);
+  let result = document.getElementById("result");
+
+  if(n === secret) {
+    result.textContent = "🎉 Correct! You win!";
+    secret = Math.floor(Math.random()*10)+1;
+  } else if(n < secret) {
+    result.textContent = "Too small! Try again.";
+  } else {
+    result.textContent = "Too big! Try again.";
+  }
+}
+
+function calc(value) {
+  document.getElementById("calcDisplay").value += value;
+}
+
+function clearCalc() {
+  document.getElementById("calcDisplay").value = "";
+}
+
+function calculate() {
+  let display = document.getElementById("calcDisplay");
+  let expression = display.value;
+
+  if(!/^[0-9+\-*/.() ]+$/.test(expression)) {
+    display.value = "Error";
+    return;
+  }
+
+  try {
+    let result = Function('"use strict";return (' + expression + ')')();
+    display.value = Number.isFinite(result) ? result : "Error";
+  } catch {
+    display.value = "Error";
+  }
+}
+
+function addPicture(event) {
+  const file = event.target.files[0];
+  if(!file) return;
+
+  const img = document.createElement("img");
+  img.src = URL.createObjectURL(file);
+  img.alt = file.name;
+  document.getElementById("gallery").appendChild(img);
+}
+
+function playMusic(event) {
+  const file = event.target.files[0];
+  if(!file) return;
+
+  const audio = document.getElementById("audioPlayer");
+  audio.src = URL.createObjectURL(file);
+  audio.play();
+}
+
+function changeTheme(color) {
+  document.querySelectorAll(".window").forEach(w => {
+    w.style.background = color;
+  });
+}
+
+function changeWallpaper(event) {
+  const file = event.target.files[0];
+  if(!file) return;
+
+  const url = URL.createObjectURL(file);
+  document.getElementById("desktop").style.background =
+    `url("${url}") center/cover`;
+}
+
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("id-ID", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+  document.getElementById("calendarDate").textContent =
+    now.toLocaleDateString("id-ID", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+
+  document.getElementById("calendarTime").textContent =
+    now.toLocaleTimeString("id-ID");
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+// MEMORY GAME
+let cards = [];
+let selected = [];
+let matched = 0;
+let locked = false;
+
+function startMemory() {
+  const symbols = ["🌸","🌸","🍓","🍓","⭐","⭐","🐱","🐱"];
+  cards = symbols.sort(() => Math.random() - 0.5);
+  selected = [];
+  matched = 0;
+  locked = false;
+
+  document.getElementById("memoryResult").textContent = "";
+  const board = document.getElementById("memoryBoard");
+  board.innerHTML = "";
+
+  cards.forEach((symbol, index) => {
+    const btn = document.createElement("button");
+    btn.className = "action";
+    btn.style.fontSize = "25px";
+    btn.style.height = "65px";
+    btn.textContent = "❔";
+    btn.onclick = () => flipCard(index, btn);
+    board.appendChild(btn);
+  });
+}
+
+function flipCard(index, btn) {
+  if(locked || selected.some(x => x.index === index) ||
+     btn.dataset.done) return;
+
+  btn.textContent = cards[index];
+  selected.push({index, btn});
+
+  if(selected.length === 2) {
+    locked = true;
+
+    if(cards[selected[0].index] === cards[selected[1].index]) {
+      selected.forEach(x => x.btn.dataset.done = "true");
+      matched += 2;
+      selected = [];
+      locked = false;
+
+      if(matched === 8) {
+        document.getElementById("memoryResult").textContent =
+          "🎉 You won! Great job!";
+      }
+    } else {
+      setTimeout(() => {
+        selected.forEach(x => x.btn.textContent = "❔");
+        selected = [];
+        locked = false;
+      }, 800);
+    }
+  }
+}
+
+startMemory();
+
+// Window dragging
+document.querySelectorAll(".window").forEach(win => {
+  const header = win.querySelector(".window-header");
+  let x, y, moving = false;
+
+  header.addEventListener("pointerdown", e => {
+    if(e.target.closest("button")) return;
+    moving = true;
+    x = e.clientX - win.offsetLeft;
+    y = e.clientY - win.offsetTop;
+    win.style.zIndex = 50;
+    header.setPointerCapture(e.pointerId);
+  });
+
+  header.addEventListener("pointermove", e => {
+    if(!moving) return;
+    win.style.left = Math.max(0,
+      Math.min(innerWidth-win.offsetWidth, e.clientX-x)) + "px";
+    win.style.top = Math.max(0,
+      Math.min(innerHeight-win.offsetHeight-45, e.clientY-y)) + "px";
+  });
+
+  header.addEventListener("pointerup", () => moving = false);
+});
+</script>
+
+</body>
+</html>
+
+<button class="app-icon" onclick="openApp('love')">
+  <span class="emoji">💌</span>Love Letters
+</button>
+
+<button class="app-icon" onclick="openApp('special')">
+  <span class="emoji">💗</span>Our Date
+</button>
+
+<button class="app-icon" onclick="openApp('pet')">
+  <span class="emoji">🧸</span>My Teddy
+</button>
+
+<button class="app-icon" onclick="openApp('secret')">
+  <span class="emoji">🔐</span>Secret Box
+</button>
+
+<!-- LOVE LETTERS -->
+<div class="window" id="love">
+  <div class="window-header">
+    💌 A LETTER FOR YOU
+    <button class="close" onclick="closeApp('love')">X</button>
+  </div>
+
+  <div class="content" style="text-align:center">
+    <div style="font-size:55px">💗</div>
+    <h2>To My Favorite Person</h2>
+
+    <p>Dear you,</p>
+
+    <p>
+      I don't know how to explain how special you are to me.
+      But I hope you know that your presence makes ordinary
+      days feel a little more beautiful.
+    </p>
+
+    <p>
+      Thank you for being part of my story.
+      Thank you for every little moment, every laugh,
+      and every memory we've made.
+    </p>
+
+    <p>
+      I may not always have the perfect words,
+      but I hope my actions remind you that you are appreciated.
+    </p>
+
+    <p>
+      No matter how busy life gets,
+      I hope we never forget to appreciate the little things.
+    </p>
+
+    <h3>With love, always. ♡</h3>
+    <p>— Your favorite person</p>
+  </div>
+</div>
+
+<!-- OUR SPECIAL DATE -->
+<div class="window" id="special">
+  <div class="window-header">
+    💗 OUR SPECIAL DATE
+    <button class="close" onclick="closeApp('special')">X</button>
+  </div>
+
+  <div class="content" style="text-align:center">
+    <div style="font-size:55px">🌷</div>
+    <h2>22 September 2011</h2>
+    <p>A date worth remembering ♡</p>
+    <hr>
+    <h3>Our time capsule</h3>
+    <p>It's been...</p>
+    <h1 id="loveCounter">Loading...</h1>
+    <p>days since our special date.</p>
+    <p>Every date has a story, and this one is special.</p>
+    <p>♡ Forever in my little pixel world ♡</p>
+  </div>
+</div>
+
+<!-- VIRTUAL PET -->
+<div class="window" id="pet">
+  <div class="window-header">
+    🧸 MY LITTLE TEDDY
+    <button class="close" onclick="closeApp('pet')">X</button>
+  </div>
+
+  <div class="content" style="text-align:center">
+    <h3>Your little companion!</h3>
+    <div id="teddy" style="font-size:85px">🧸</div>
+    <p id="petMessage">Hello! I'm your little teddy ♡</p>
+    <button class="action" onclick="feedPet()">🍓 Feed me</button>
+    <button class="action" onclick="petTeddy()">💗 Pet me</button>
+    <button class="action" onclick="sleepPet()">🌙 Goodnight</button>
+  </div>
+</div>
+
+<!-- SECRET BOX -->
+<div class="window" id="secret">
+  <div class="window-header">
+    🔐 SECRET BOX
+    <button class="close" onclick="closeApp('secret')">X</button>
+  </div>
+
+  <div class="content" style="text-align:center">
+    <div style="font-size:65px">🎁</div>
+    <h3>A LITTLE SECRET FOR YOU</h3>
+    <p>There's something waiting inside...</p>
+
+    <button class="action" onclick="revealSecret()">
+      OPEN MY SECRET ♡
+    </button>
+
+    <p id="secretMessage" style="line-height:1.8"></p>
+  </div>
+</div>
+
